@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import { goto } from '$app/navigation';
   import Sidebar from '$lib/components/layout/Sidebar.svelte';
   import Rail from '$lib/components/layout/Rail.svelte';
   import Hero from '$lib/components/panels/Hero.svelte';
@@ -124,7 +125,7 @@
     <div class="cd-tb-mid">
       <div class="cd-tab" class:cd-tab-active={activeTab === 'home'} onclick={() => gotoTab('home')} role="tab" tabindex="0" onkeydown={(e) => e.key === 'Enter' && gotoTab('home')}>home.tsx</div>
       <div class="cd-tab" class:cd-tab-active={activeTab === 'work'} onclick={() => gotoTab('work')} role="tab" tabindex="0" onkeydown={(e) => e.key === 'Enter' && gotoTab('work')}>work.json</div>
-      <div class="cd-tab" class:cd-tab-active={activeTab === 'notes'} onclick={() => gotoTab('notes')} role="tab" tabindex="0" onkeydown={(e) => e.key === 'Enter' && gotoTab('notes')}>notes/</div>
+      <div class="cd-tab" onclick={() => goto('/notes')} role="tab" tabindex="0" onkeydown={(e) => e.key === 'Enter' && goto('/notes')}>notes/</div>
       <div class="cd-tab" class:cd-tab-active={activeTab === 'contact'} onclick={() => gotoTab('contact')} role="tab" tabindex="0" onkeydown={(e) => e.key === 'Enter' && gotoTab('contact')}>contact.md</div>
     </div>
     <div class="cd-tb-right">
@@ -242,7 +243,7 @@
   <nav class="cd-mobile-nav">
     <button class:is-active={activeTab === 'home'}  onclick={() => gotoTab('home')}>home.tsx</button>
     <button class:is-active={activeTab === 'work'}  onclick={() => gotoTab('work')}>work</button>
-    <button class:is-active={activeTab === 'notes'} onclick={() => gotoTab('notes')}>notes/</button>
+    <button onclick={() => goto('/notes')}>notes/</button>
     <button onclick={() => gotoTab('contact')}>contact</button>
     <button class:is-active={mobileSidebarOpen} onclick={() => mobileSidebarOpen = !mobileSidebarOpen}>files</button>
   </nav>

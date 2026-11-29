@@ -127,7 +127,7 @@
   let hoveredExp = $state<string | null>(null);
 
   const STACK = [
-    { label: 'ml',    color: 'var(--blue)',   clickable: true,  items: ['pytorch', 'cuda', 'langchain', 'qdrant', 'sklearn', 'gliner', 'presidio'] },
+    { label: 'ml',    color: 'var(--blue)',   clickable: true,  items: ['pytorch', 'cuda', 'triton', 'langchain', 'qdrant', 'sklearn', 'gliner', 'presidio'] },
     { label: 'infra', color: 'var(--cyan)',   clickable: true,  items: ['vllm', 'tgi', 'docker', 'kubernetes', 'istio', 'grafana'] },
     { label: 'web',   color: 'var(--cyan)',   clickable: true,  items: ['next', 'fastapi', 'flask', 'express', 'hono', 'svelte'] },
     { label: 'db',    color: 'var(--amber)',  clickable: true,  items: ['mongo', 'redis', 'postgres'] },

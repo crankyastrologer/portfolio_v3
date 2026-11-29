@@ -40,6 +40,7 @@ export interface Note {
   title: string;
   tag: string;
   slug: string;
+  excerpt: string;
 }
 
 export interface CurrentlyItem {
@@ -57,9 +58,45 @@ export const LINKS = {
   linkedin: 'https://www.linkedin.com/in/ansh-vermaai/',
   jeva:     'https://github.com/crankyastrologer/Jeva',
   inference:'https://github.com/crankyastrologer/inference_server',
+  megakernel:'https://github.com/crankyastrologer/megakernel',
+  evalAgent:'https://github.com/crankyastrologer/eval_agent',
 } as const;
 
 export const PROJECTS: Project[] = [
+  {
+    id: 'megakernel',
+    title: 'megakernel',
+    org: 'side-project',
+    year: '2026',
+    started: '2026-10',
+    blurb: 'fused inference kernels · reclaiming the small-model roofline',
+    long: [
+      'measured single-stream decode on an rtx 4060 against a memory-bandwidth',
+      'roofline: vllm and llama.cpp both reach only 40–47% on smollm2-135m,',
+      'because a decode step is dominated by ~1,370 small kernel launches rather',
+      'than bytes moved. qwen2.5-1.5b sits at ~94% and is genuinely memory-bound.',
+      '',
+      'replaced the 4d-mask attention path with a split-k triton kernel (online',
+      'softmax, device-side cache length), taking attention at 2k tokens from',
+      '2.99 ms to 0.50 ms and matching the eager reference exactly.',
+      '',
+      'part 1 is the measurement and the roofline breakdown. part 2 fuses the',
+      'elementwise work into a seven-kernel-per-layer triton decoder: the same',
+      '50 greedy tokens now run in 1.71 ms — 1.98× faster, 60% of the total-traffic roofline,',
+      'with exact token parity. 1,118 launches disappeared; the weight gemvs',
+      'cost the same as before. part 3 targets the remaining weight-stream gap',
+      'with persistent kernels.',
+    ],
+    stack: ['cuda', 'triton', 'pytorch', 'python'],
+    metrics: [
+      { label: 'roofline', value: '44%', delta: 'engines stall' },
+      { label: 'fused', value: '1.71ms', delta: '60% total-traffic' },
+      { label: 'phase 3', value: '1.4ms', delta: 'target' },
+    ],
+    spark: [3,4,5,6,7,8,8,9,9,10,10,11,11,11,12,12,12,13,13,13],
+    href: LINKS.megakernel,
+    status: 'shipping',
+  },
   {
     id: 'llm-inference',
     title: 'llm-inference',
@@ -164,6 +201,7 @@ export const PROJECTS: Project[] = [
     spark: [3,4,4,5,6,7,8,8,9,10,10,11,11,11,12,12,12,12,13,13],
     href: '#',
     status: 'shipping',
+    hidden: true,
   },
   {
     id: 'gpt-2-cuda',
@@ -235,7 +273,7 @@ export const PROJECTS: Project[] = [
       { label: 'divergences caught', value: '37', delta: 'shipped → blocked' },
     ],
     spark: [3,4,3,5,4,6,5,7,6,8,7,9,7,8,9,9,10,9,10,11],
-    href: '#',
+    href: LINKS.evalAgent,
     status: 'live',
   },
   {
@@ -524,6 +562,8 @@ export const EXPERIENCE: Experience[] = [
 ];
 
 export const LOG_FEED: LogEntry[] = [
+  { t: '08:42:05', lvl: 'OK ', msg: 'megakernel part 2 · <span class="hi">1.71 ms</span> · 60% total-traffic' },
+  { t: '08:42:08', lvl: 'OK ', msg: 'megakernel part 1 · <span class="hi">44% roofline</span> on smollm2' },
   { t: '08:42:11', lvl: 'INF', msg: 'migrated <span class="hi">3 flows</span> in prompt studio · parity 86%' },
   { t: '08:42:14', lvl: 'OK ', msg: 'tgi → vllm migration patch · staging' },
   { t: '08:42:18', lvl: 'INF', msg: 'paged kv allocator · <span class="hi">16-token blocks</span> · 0 fragmentation' },
@@ -539,13 +579,41 @@ export const LOG_FEED: LogEntry[] = [
 ];
 
 export const NOTES: Note[] = [
-  { t: '2026.11', title: 'vLLM and llama.cpp both leave half the memory roofline unused on a 135M model', tag: 'systems', slug: 'megakernel-part-1' },
-  { t: '2026.05', title: 'how we built the eval system at litt',              tag: 'eval',    slug: 'eval-system-at-litt'        },
-  { t: '2026.04', title: 'why i write cuda kernels by hand',                  tag: 'systems', slug: 'why-i-write-cuda-kernels'   },
-  { t: '2026.03', title: 'judging an llm is a search problem',                tag: 'eval',    slug: 'judging-an-llm'             },
-  { t: '2026.02', title: 'on logging at the trace level, not the request level', tag: 'otel', slug: 'logging-at-trace-level'     },
-  { t: '2026.01', title: 'attention is a transpose',                          tag: 'systems', slug: 'attention-is-a-transpose'   },
-  { t: '2025.12', title: 'a kernel journal · ch. 1',                          tag: 'systems', slug: 'kernel-journal-ch-1'        },
+  {
+    t: '2026.11',
+    title: 'removing the overhead — part 2',
+    tag: 'systems',
+    slug: 'megakernel-part-2',
+    excerpt: 'Fusion: when, why and how. The fused Triton decoder runs SmolLM2-135M at 1.71 ms/token — 1.98× faster than the HF graph and 60% of the total-traffic roofline, with exact token parity.',
+  },
+  {
+    t: '2026.11',
+    title: 'vLLM and llama.cpp both leave half the memory roofline unused on a 135M model',
+    tag: 'systems',
+    slug: 'megakernel-part-1',
+    excerpt: 'MegaKernel on a 4060, part 1 — single-stream decode on SmolLM2-135M lands at 40–47% of the memory roofline while Qwen2.5-1.5B reaches 94%. This is the measurement.',
+  },
+  {
+    t: '2026.05',
+    title: 'how we built the eval system at litt',
+    tag: 'eval',
+    slug: 'eval-system-at-litt',
+    excerpt: 'The legal AI eval space is immature. Building a seamless, trace-aware evaluation harness meant rethinking what a trace even is — and where it lives.',
+  },
+  {
+    t: '2026.04',
+    title: 'why i write cuda kernels by hand',
+    tag: 'systems',
+    slug: 'why-i-write-cuda-kernels',
+    excerpt: 'On the value of understanding hardware at the instruction level — and why the compiler can\'t always do it for you.',
+  },
+  {
+    t: '2026.03',
+    title: 'judging an llm is a search problem',
+    tag: 'eval',
+    slug: 'judging-an-llm',
+    excerpt: 'Why evaluation is fundamentally a retrieval problem, and what that means for how we should build eval frameworks.',
+  },
 ];
 
 export const CURRENTLY: CurrentlyItem[] = [

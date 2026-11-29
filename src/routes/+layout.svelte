@@ -3,7 +3,7 @@
 	import { page } from '$app/state';
 	import { LINKS } from '$lib/data';
 	let { children } = $props();
-	const isNote = $derived(page.url.pathname.startsWith('/notes/'));
+	const isNote = $derived(page.url.pathname === '/notes' || page.url.pathname.startsWith('/notes/'));
 </script>
 
 <svelte:head>

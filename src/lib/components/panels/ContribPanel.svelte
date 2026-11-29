@@ -28,6 +28,17 @@
     pct: (i / total) * 100,
   }));
 
+  // Keep the axis readable: at most ~5 evenly-spaced labels, plus every January.
+  const labelStep = Math.max(1, Math.ceil(total / 5));
+  const monthLabels = months
+    .map((m, i) => ({
+      ...m,
+      isFirst: i === 0,
+      isLast: i === total - 1,
+      isJan: m.label.startsWith('jan'),
+    }))
+    .filter((m, i) => i % labelStep === 0 || i === total - 1 || m.isJan);
+
   const STATUS_COLOR: Record<Project['status'], string> = {
     shipping: 'var(--cd-accent)',
     live:     'var(--blue)',
@@ -55,8 +66,14 @@
     <div class="cd-gantt-axis">
       <div class="cd-gantt-name-col"></div>
       <div class="cd-gantt-bars" style="position:relative; height:18px;">
-        {#each months as m}
-          <span class="cd-gantt-mlabel" style="left:{m.pct}%">{m.label}</span>
+        {#each monthLabels as m}
+          <span
+            class="cd-gantt-mlabel"
+            class:is-first={m.isFirst}
+            class:is-last={m.isLast}
+            class:is-jan={m.isJan}
+            style="left:{m.pct}%"
+          >{m.label}</span>
         {/each}
       </div>
     </div>

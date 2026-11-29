@@ -1,7 +1,7 @@
 <script lang="ts">
   import { slide } from 'svelte/transition';
   import { cubicOut } from 'svelte/easing';
-  import { PROJECTS, NOTES, CURRENTLY, LINKS } from '$lib/data';
+  import { PROJECTS, NOTES, CURRENTLY, EXPERIENCE, LINKS } from '$lib/data';
   const VISIBLE = PROJECTS.filter(p => !p.hidden);
 
   let {
@@ -90,6 +90,7 @@
             {#each NOTES.slice(0, 3) as n}
               <a class="cd-tree-file cd-indent2" href="/notes/{n.slug}" data-sveltekit-preload-data="hover">— {n.title.slice(0, 22)}…</a>
             {/each}
+            <a class="cd-tree-file cd-indent2" href="/notes" data-sveltekit-preload-data="hover">— all notes →</a>
           </div>
         {/if}
 
@@ -99,8 +100,10 @@
         </div>
         {#if open.experience}
           <div transition:slide={{ duration: 180, easing: cubicOut }}>
-            <div class="cd-tree-file cd-indent2" role="button" tabindex="0" onclick={() => onScrollTo('experience')} onkeydown={(e) => e.key === 'Enter' && onScrollTo('experience')}>— Litt.log</div>
-            <div class="cd-tree-file cd-indent2" role="button" tabindex="0" onclick={() => onScrollTo('experience')} onkeydown={(e) => e.key === 'Enter' && onScrollTo('experience')}>— iiitd.log</div>
+            {#each EXPERIENCE as e}
+              {@const label = e.co === 'iiit delhi' ? 'iiitd' : e.co}
+              <div class="cd-tree-file cd-indent2" role="button" tabindex="0" onclick={() => onScrollTo('experience')} onkeydown={(ev) => ev.key === 'Enter' && onScrollTo('experience')}>— {label}.log</div>
+            {/each}
           </div>
         {/if}
 

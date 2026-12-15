@@ -26,7 +26,7 @@
       'gurugram, india · ' + new Date().toLocaleString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' }) + ' IST',
     ],
     'ls': () => [
-      'drwx------  ansh  staff   work/        # megakernel, llm-inference, jevad, prompt-studio, eval-agent',
+      'drwx------  ansh  staff   work/        # ep-experiment, megakernel, llm-inference, jevad, eval-agent',
       'drwxr-xr-x  ansh  staff   experience/  # LivePerson, Litt, Dineleap, iiitd',
       '-rw-r--r--  ansh  staff   resume.pdf',
       '-rw-r--r--  ansh  staff   contact.md',
@@ -55,6 +55,7 @@
       '  iiit delhi     swe intern             jun 2023 – aug 2023',
       '',
       '# projects',
+      '  ep-experiment         moe expert parallelism · routing skew on real gpus',
       '  megakernel            fused inference kernels · small-model roofline',
       '  llm-inference         from-scratch server · paged kv · continuous batching',
       '  jevad                 openai-compatible inference server for jeva-4b',
@@ -79,6 +80,7 @@
     'open jeva': () => { window.open(LINKS.jeva, '_blank'); return ['→ github.com/crankyastrologer/Jeva']; },
     'open inference': () => { window.open(LINKS.inference, '_blank'); return ['→ github.com/crankyastrologer/inference_server']; },
     'open megakernel': () => { window.open(LINKS.megakernel, '_blank'); return ['→ github.com/crankyastrologer/megakernel']; },
+    'open ep': () => { window.open(LINKS.epExperiment, '_blank'); return ['→ github.com/crankyastrologer/EP_experiment']; },
     'open linkedin': () => { window.open(LINKS.linkedin, '_blank'); return ['→ linkedin.com/in/ansh-vermaai']; },
     'mail': () => { window.open(`mailto:${LINKS.email}`); return ['→ ansh0verma@gmail.com']; },
     'help': () => [
@@ -93,6 +95,7 @@
       '  open jeva         → jeva inference server',
       '  open inference    → from-scratch llm inference server',
       '  open megakernel   → fused kernel experiments + benchmarks',
+      '  open ep           → moe expert-parallelism experiments',
       '  open linkedin     → linkedin',
       '  mail              → email me',
       '  clear             clear screen',

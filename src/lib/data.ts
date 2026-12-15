@@ -60,9 +60,40 @@ export const LINKS = {
   inference:'https://github.com/crankyastrologer/inference_server',
   megakernel:'https://github.com/crankyastrologer/megakernel',
   evalAgent:'https://github.com/crankyastrologer/eval_agent',
+  epExperiment:'https://github.com/crankyastrologer/EP_experiment',
 } as const;
 
 export const PROJECTS: Project[] = [
+  {
+    id: 'ep-experiment',
+    title: 'ep-experiment',
+    org: 'side-project',
+    year: '2026',
+    started: '2026-11',
+    blurb: 'expert parallelism · moe routing skew on real gpus',
+    long: [
+      'measured router skew in qwen3.6-35b-a3b (256 experts, top-8) and',
+      'olmoe-1b-7b across chat, math, code, hindi and vision: median expert',
+      'skew of 6.3x–19.5x against a 1.05x uniform null floor.',
+      '',
+      'benchmarked vllm grouped-moe fused_experts across h100 sxm, a100 sxm4',
+      'and l4. routing skew adds 7% to 57% straggler overhead inside the routed',
+      'moe kernel at prefill (t = 2,048 to 8,192), while on h100 the routed moe',
+      'is only 6.2% of a full-attention layer at t = 8,192.',
+      '',
+      'part 1 measures the skew and its cost. part 2 tests live eplb, offline',
+      'greedy placement, and numerical trust checks (fp8 vs bf16, chunked prefill).',
+    ],
+    stack: ['vllm', 'triton', 'cuda', 'pytorch', 'python'],
+    metrics: [
+      { label: 'skew', value: '6.3–19.5×', delta: 'real domains' },
+      { label: 'moe kernel', value: '+7–57%', delta: 'straggler overhead' },
+      { label: 'layer share', value: '6–18%', delta: 'h100 full-attn' },
+    ],
+    spark: [4,5,6,7,8,8,9,9,10,10,11,11,12,12,12,13,13,13,14,14],
+    href: LINKS.epExperiment,
+    status: 'shipping',
+  },
   {
     id: 'megakernel',
     title: 'megakernel',
@@ -302,6 +333,7 @@ export const PROJECTS: Project[] = [
     spark: [5,5,4,5,6,6,5,7,7,8,7,8,9,8,9,9,9,9,10,9],
     href: '#',
     status: 'archived',
+    hidden: true,
   },
   {
     id: 'browser-auto',
@@ -562,6 +594,7 @@ export const EXPERIENCE: Experience[] = [
 ];
 
 export const LOG_FEED: LogEntry[] = [
+  { t: '08:42:02', lvl: 'OK ', msg: 'ep-experiment part 1 · <span class="hi">7–57%</span> moe straggler overhead' },
   { t: '08:42:05', lvl: 'OK ', msg: 'megakernel part 2 · <span class="hi">1.71 ms</span> · 60% total-traffic' },
   { t: '08:42:08', lvl: 'OK ', msg: 'megakernel part 1 · <span class="hi">44% roofline</span> on smollm2' },
   { t: '08:42:11', lvl: 'INF', msg: 'migrated <span class="hi">3 flows</span> in prompt studio · parity 86%' },
@@ -579,6 +612,13 @@ export const LOG_FEED: LogEntry[] = [
 ];
 
 export const NOTES: Note[] = [
+  {
+    t: '2026.12',
+    title: 'MoE Expert Parallelism, Part 1: Understanding MoE Routing Skew (and What It Actually Costs on Real GPUs)',
+    tag: 'systems',
+    slug: 'moe-routing-skew-part-1',
+    excerpt: 'Routing skew costs 7% to 57% extra time inside the routed MoE kernel at prefill across H100, A100, and L4 — while on H100 the routed MoE kernel is only 6% to 18% of a full-attention layer at T = 2,048 to 8,192. Part 1 measures it across two models and three GPUs.',
+  },
   {
     t: '2026.11',
     title: 'removing the overhead — part 2',
